@@ -1,45 +1,55 @@
-# EXPERIMENT 5: AUDITING CLOUD ACTIVITY USING AWS CLOUDTRAIL
+# EXPERIMENT 5: Auditing Cloud Activity Using AWS CloudTrail
 
 ## Objective
+
 To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
 
 ## Requirements
-* AWS Account
-* Web Browser
-* Internet Connection
-* Amazon S3 access
-* AWS CloudTrail
+
+- AWS Account
+- Web Browser
+- Internet Connection
+- Amazon S3 Access
+- AWS CloudTrail
 
 ---
 
 ## PART A — ACCESS AWS CLOUDTRAIL
 
 ### Step 1: Login to AWS
-1. Open the AWS Management Console.
+
+1. Open the [AWS Management Console](https://console.aws.amazon.com/).
 2. Sign in using your AWS account.
-3. In the AWS search bar, type `CloudTrail`.
+3. In the AWS search bar, type **CloudTrail**.
 4. Select **AWS CloudTrail**.
-   
-<img width="1534" height="776" alt="image" src="https://github.com/user-attachments/assets/051ec582-e6b3-40ba-b93f-e64513add58b" />
 
+**Screenshot 1: AWS CloudTrail Dashboard**
 
-<img width="1535" height="776" alt="image" src="https://github.com/user-attachments/assets/13611133-044c-4df4-b06e-f973fdf7d338" />
+<!-- Add Screenshot 1 here -->
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 092344" src="https://github.com/user-attachments/assets/8d1aaf6b-8734-43f9-8367-baa2f77684b7" />
 
 
 ### Step 2: Open Event History
+
 1. In the CloudTrail navigation menu, select **Event history**.
 2. CloudTrail displays recent AWS activity.
 3. Review the available events.
 
-The Event History page displays information such as:
-* Event time
-* Username
-* Event name
-* Event source
-* Resource type
-* Resource name
-  
-<img width="1535" height="780" alt="image" src="https://github.com/user-attachments/assets/8fd15ada-f2b2-496a-93f5-63c5a419f60b" />
+The Event History page may display the following information:
+
+- Event Time
+- Username
+- Event Name
+- Event Source
+- Resource Type
+- Resource Name
+
+**Screenshot 2: CloudTrail Event History**
+
+<!-- Add Screenshot 2 here -->
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 092446" src="https://github.com/user-attachments/assets/8fcda7a7-8ae1-44eb-86ac-be67abdbecfb" />
+
 
 
 ---
@@ -47,38 +57,47 @@ The Event History page displays information such as:
 ## PART B — ANALYZE A CLOUDTRAIL EVENT
 
 ### Step 3: Select an Event
+
 1. From the Event History list, select an S3-related event.
 2. Click the event to open its details.
-3. Examine the event information and the event record/JSON (`CreateBucket` event).
+3. Examine the event information and event record (JSON).
+4. For this experiment, a `CreateBucket` event can be used.
 
 ### Step 4: Analyze the CreateBucket Event
+
 The `CreateBucket` event indicates that an Amazon S3 bucket creation operation occurred.
 
-| Parameter | Observation |
-| :--- | :--- |
-| **Event Time** | December 01, 2026, 21:50:17 (UTC+05:30) |
-| **User Name** | root |
-| **Event Name** | CreateBucket |
-| **Event Source** | s3.amazonaws.com |
-| **AWS Region** | ap-south-1 |
-| **Read-only** | false |
-| **Error Code** | none |
-| **Activity** | S3 bucket creation |
+**Observation Table 1: CreateBucket Event**
 
-#### Meaning of Important Fields
+| Parameter | Observation |
+|---|---|
+| Event Time | December 01, 2026, 10:53:38 (UTC+05:30)|
+| User Name | root|
+| Event Name | CreateBucket |
+| Event Source | s3.amazonaws.com |
+| AWS Region |ap-south-1 |
+| Read-only |false |
+| Error Code | BucketAlreadyExists|
+| Activity | S3 bucket creation |
+
+### Meaning of Important Fields
 
 | Field | Meaning |
-| :--- | :--- |
-| **Event Time** | Time at which the activity occurred |
-| **User Name** | User/identity associated with the activity |
-| **Event Name** | AWS operation that was performed |
-| **Event Source** | AWS service that generated the event |
-| **AWS Region** | Region where the activity occurred |
-| **Read-only** | Indicates whether the event was only a read operation or involved a change |
-| **Error Code** | Indicates whether an error occurred |
+|---|---|
+| Event Time | Time at which the activity occurred |
+| User Name | User or identity associated with the activity |
+| Event Name | AWS operation that was performed |
+| Event Source | AWS service that generated the event |
+| AWS Region | Region where the activity occurred |
+| Read-only | Indicates whether the event was only a read operation or involved a change |
+| Error Code | Indicates whether an error occurred |
 
+**Screenshot 3: CreateBucket Event Details**
 
-<img width="1535" height="777" alt="image" src="https://github.com/user-attachments/assets/a749c5bc-b176-453c-ae8a-c319ffe3d617" />
+<!-- Add Screenshot 3 here -->
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 093017" src="https://github.com/user-attachments/assets/6cf641c7-2179-4609-a05b-82b9361327cb" />
+
 
 
 ---
@@ -86,25 +105,36 @@ The `CreateBucket` event indicates that an Amazon S3 bucket creation operation o
 ## PART C — IDENTIFY ANOTHER CLOUDTRAIL EVENT
 
 ### Step 5: Select Another Event
+
 1. Return to **CloudTrail → Event history**.
-2. Select another event (`AutomatedDefaultVpcCreation` associated with Amazon EC2).
-3. Open its details and record the important fields.
+2. Select another event.
+3. Open its details.
+4. Record the important fields.
+
+For example, an event such as `AuthorizeSecurityGroupIngress` may be present.
+
+This event is associated with Amazon EC2.
 
 ### Step 6: Analyze the Second Event
 
+**Observation Table 2: AuthorizeSecurityGroupIngress Event**
+
 | Parameter | Observation |
-| :--- | :--- |
-| **Event Time** | October 31, 2026, 10:19:48 (UTC+05:30) |
-| **User Name** | - |
-| **Event Name** | AutomatedDefaultVpcCreation |
-| **Event Source** | ec2.amazonaws.com |
-| **AWS Region** | ap-south-1 |
-| **Read-only** | false |
-| **Error Code** | - |
-| **Activity** | Automated default VPC creation |
+|---|---|
+| Event Time | October 31, 2026, 08:29:09 (UTC+05:30)|
+| User Name | root|
+| Event Name | AuthorizeSecurityGroupIngress  |
+| Event Source | ec2.amazonaws.com |
+| AWS Region |ap-south-1 |
+| Read-only | false|
+| Error Code | -|
 
-<img width="1535" height="777" alt="image" src="https://github.com/user-attachments/assets/ebab4e61-9dd6-4546-8c03-8203418f91e0" />
 
+**Screenshot 4: Second CloudTrail Event Details**
+
+<!-- Add Screenshot 4 here -->
+
+<img width="1920" height="1080" alt="Screenshot 2026-12-02 093417" src="https://github.com/user-attachments/assets/2e02e1da-2398-4b6b-a6ae-fc5aea93b64b" />
 
 ---
 
@@ -112,74 +142,78 @@ The `CreateBucket` event indicates that an Amazon S3 bucket creation operation o
 
 ### Step 7: Prepare the Audit Comparison
 
+Compare the two CloudTrail events based on their audit information.
+
 | Parameter | Event 1 | Event 2 |
-| :--- | :--- | :--- |
-| **Event Time** | December 01, 2026, 21:50:17 (UTC+05:30) | October 31, 2026, 10:19:48 (UTC+05:30) |
-| **User Name** | root | - |
-| **Event Name** | CreateBucket | AutomatedDefaultVpcCreation |
-| **Event Source** | s3.amazonaws.com | ec2.amazonaws.com |
-| **AWS Region** | ap-south-1 | ap-south-1 |
-| **Read-only** | false | false |
-| **Error Code** | none | - |
-| **Activity** | S3 bucket creation | Automated VPC creation |
+|---|---|---|
+| Event Time | December 01, 2026, 10:53:38 (UTC+05:30) | October 31, 2026, 08:29:09 (UTC+05:30) |
+| User Name | root | root |
+| Event Name | CreateBucket | AuthorizeSecurityGroupIngress |
+| Event Source | s3.amazonaws.com | ec2.amazonaws.com |
+| AWS Region | ap-south-1 | ap-south-1 |
+| Read-only | false | false |
+| Error Code | BucketAlreadyExists | - |
+| Activity | S3 bucket creation attempt | Security Group Ingress Authorization |
 
 ---
 
 ## PART E — SECURITY AUDIT ANALYSIS
 
-### Step 8: Identify Who, What, When, Where, and Result
+### Step 8: Identify Who, What, When and Where
 
-#### Event 1 (`CreateBucket`)
-* **WHO?** The AWS root user (B MARLIYA BANU).
-* **WHAT?** Created an Amazon S3 bucket (`marliya-cloudtrail-lab-2026`) via the `CreateBucket` API call (`readOnly: false`).
-* **WHEN?** December 01, 2026, at 21:50:17 (UTC+05:30).
-* **WHERE?** Asia Pacific (Mumbai) Region (`ap-south-1`).
-* **RESULT?** The operation succeeded with no error code generated (`Error Code: None`).
+For each event, identify the following:
 
-#### Event 2 (`AutomatedDefaultVpcCreation`)
-* **WHO?** Automated AWS service process triggered by Amazon EC2 (`ec2.amazonaws.com`; User name: `-`).
-* **WHAT?** Automatically created the default Virtual Private Cloud (VPC) via `AutomatedDefaultVpcCreation` (`readOnly: false`).
-* **WHEN?** October 31, 2026, at 10:19:48 (UTC+05:30).
-* **WHERE?** Asia Pacific (Mumbai) Region (`ap-south-1`).
-* **RESULT?** The operation succeeded with no error code generated (`Error code: -`).
+**WHO?**
+
+Who or which identity performed or generated the activity?
+
+**WHAT?**
+
+What AWS operation was performed?
+
+**WHEN?**
+
+At what date and time did the activity occur?
+
+**WHERE?**
+
+In which AWS Region did the activity occur?
+
+**RESULT?**
+
+Was the operation successful or did it generate an error?
 
 ### Step 9: Prepare the Final Audit Table
 
 | Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| December 01, 2026, 21:50:17 (UTC+05:30) | root | CreateBucket | Amazon S3 | ap-south-1 | false | Success | S3 bucket creation |
-| October 31, 2026, 10:19:48 (UTC+05:30) | - | AutomatedDefaultVpcCreation | Amazon EC2 | ap-south-1 | false | Success | Automated VPC creation |
-
+|---|---|---|---|---|---|---|---|
+| December 01, 2026, 10:53:38 (UTC+05:30) | root | CreateBucket | Amazon S3 | ap-south-1 | false | Failed – BucketAlreadyExists | S3 bucket creation attempt |
+| October 31, 2026, 08:29:09 (UTC+05:30) | root | AuthorizeSecurityGroupIngress | Amazon EC2 | ap-south-1 | false | Success (no error code recorded) | Security Group Ingress Authorization |
 
 
 ---
 
 ## PART F — SCREENSHOTS TO SUBMIT
 
-AWS CloudTrail Dashboard:
-<img width="1535" height="776" alt="image" src="https://github.com/user-attachments/assets/13611133-044c-4df4-b06e-f973fdf7d338" />
+Students should capture and submit the following screenshots:
 
-   
-CloudTrail Event History:
-<img width="1535" height="780" alt="image" src="https://github.com/user-attachments/assets/8fd15ada-f2b2-496a-93f5-63c5a419f60b" />
-
-   
-CreateBucket Event Details:
-<img width="1535" height="777" alt="image" src="https://github.com/user-attachments/assets/a749c5bc-b176-453c-ae8a-c319ffe3d617" />
-
-
-    
- Second CloudTrail Event Details:
- <img width="1535" height="777" alt="image" src="https://github.com/user-attachments/assets/ebab4e61-9dd6-4546-8c03-8203418f91e0" />
-
- 
-Final Audit/Observation Table:
-| Event Time | User | Event Name | Service | Region | Read-only | Result | Activity |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| December 01, 2026, 21:50:17 (UTC+05:30) | root | CreateBucket | Amazon S3 | ap-south-1 | false | Success | S3 bucket creation |
-| October 31, 2026, 10:19:48 (UTC+05:30) | - | AutomatedDefaultVpcCreation | Amazon EC2 | ap-south-1 | false | Success | Automated VPC creation |
+- [ ] AWS CloudTrail Dashboard
+- [ ] CloudTrail Event History
+- [ ] CreateBucket Event Details
+- [ ] Second CloudTrail Event Details
+- [ ] Final Audit/Observation Table
 
 ---
 
+
+
+
+
 ## RESULT
-The cloud activities in AWS were successfully audited using AWS CloudTrail Event History. Different AWS events were examined based on event time, user identity, event name, event source, AWS Region, read-only status, and error status. The experiment demonstrated how AWS CloudTrail provides an audit trail for monitoring, accountability, and investigation of cloud activities.
+
+The cloud activities in AWS were successfully audited using AWS CloudTrail Event History. Different AWS events were examined based on event time, user identity, event name, event source, AWS Region, read-only status, and error status.
+
+The experiment demonstrated how AWS CloudTrail provides an audit trail for monitoring, accountability, and investigation of cloud activities.
+
+---
+
